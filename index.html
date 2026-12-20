@@ -5,285 +5,512 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flavio Di Pilla · Photography</title>
-<meta name="description" content="Photography by Flavio Di Pilla.">
-<meta property="og:title" content="Flavio Di Pilla · Photography">
-<meta property="og:description" content="A small selection of my photos.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flavio Di Pilla, photographs</title>
+<meta name="description" content="Photographs by Flavio Di Pilla.">
+<meta name="theme-color" content="#22252c">
+<meta property="og:title" content="Flavio Di Pilla, photographs">
+<meta property="og:description" content="Photographs by Flavio Di Pilla.">
 <meta property="og:type" content="website">
 {%- for f in photo_files limit:1 %}
 <meta property="og:image" content="{{ site.url }}{{ f.path | uri_escape }}">
 {%- endfor %}
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23161616'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23f4f2ee' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23f4f2ee'/%3E%3C/svg%3E">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5.3.1/files/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2322252c'/%3E%3Crect x='14' y='20' width='36' height='24' fill='%23e8b48a'/%3E%3C/svg%3E">
+<script>document.documentElement.className = 'js';</script>
 <style>
+  @font-face {
+    font-family: "Archivo";
+    src: url("https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5.3.1/files/archivo-latin-standard-normal.woff2") format("woff2");
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
+    font-display: swap;
+  }
+  @property --bg { syntax: "<color>"; inherits: true; initial-value: #22252c; }
+  @property --ink { syntax: "<color>"; inherits: true; initial-value: #e6e3de; }
+  @property --muted { syntax: "<color>"; inherits: true; initial-value: #9a978f; }
+
   :root {
-    --bg: #f6f5f2;
-    --ink: #161616;
-    --muted: #77736c;
-    --line: #e3e0da;
-    --gap: 14px;
+    --bg: #22252c;
+    --ink: #e6e3de;
+    --muted: #9a978f;
+    --margin: clamp(18px, 4vw, 56px);
+    --gutter: clamp(12px, 1.8vw, 28px);
+    --gap: clamp(96px, 17vh, 220px);
+    transition: --bg 1.6s ease, --ink 1.6s ease, --muted 1.6s ease;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { background: var(--bg); -webkit-text-size-adjust: 100%; }
   body {
     background: var(--bg);
     color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
     font-size: 15px;
-    line-height: 1.5;
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums lining-nums;
     -webkit-font-smoothing: antialiased;
-  }
-  .wrap { max-width: 1440px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
-
-  header { padding: clamp(48px, 9vw, 112px) 0 clamp(32px, 5vw, 56px); }
-  h1 {
-    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-    font-weight: 400;
-    font-size: clamp(34px, 5.2vw, 60px);
-    letter-spacing: -0.015em;
-    line-height: 1.05;
-  }
-  .sub {
-    margin-top: 14px;
-    color: var(--muted);
-    font-size: 13px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    min-height: 100vh;
   }
 
-  .grid { columns: 3 300px; column-gap: var(--gap); }
-  .tile {
+  /* Masthead */
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+    padding: clamp(22px, 3.2vw, 40px) var(--margin) 0;
+  }
+  .name {
+    font-size: clamp(19px, 1.7vw, 25px);
+    font-weight: 480;
+    font-stretch: 125%;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+  .span { color: var(--muted); font-size: 14px; text-align: right; }
+
+  /* Sequence */
+  .sequence {
+    display: grid;
+    grid-template-columns: [full-start] calc(var(--margin) - var(--gutter)) [main-start] repeat(12, minmax(0, 1fr)) [main-end] calc(var(--margin) - var(--gutter)) [full-end];
+    column-gap: var(--gutter);
+    row-gap: var(--gap);
+    padding: clamp(28px, 5vh, 56px) 0 var(--gap);
+  }
+  .plate {
+    grid-column: main;
     display: block;
     width: 100%;
-    margin: 0 0 var(--gap);
-    break-inside: avoid;
     border: 0;
     padding: 0;
-    background: var(--line);
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
     cursor: zoom-in;
-    overflow: hidden;
-    border-radius: 2px;
   }
-  .tile img {
+  .js .plate { opacity: 0; }
+  .js .plate.placed { opacity: 1; transition: opacity .9s ease; }
+  .frame { width: 100%; }
+  .plate img {
     display: block;
     width: 100%;
     height: auto;
-    opacity: 0;
-    transition: opacity .5s ease, transform .6s ease;
+    background: rgba(255,255,255,.04);
   }
-  .tile img.loaded { opacity: 1; }
-  .tile:hover img.loaded { transform: scale(1.015); }
-  .tile:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .plate:focus-visible { outline: none; }
+  .plate:focus-visible img { outline: 2px solid var(--ink); outline-offset: 6px; }
 
-  .empty { color: var(--muted); padding: 40px 0 80px; }
+  .cap {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    min-height: 1.45em;
+  }
+  .cap .place { color: var(--ink); }
+
+  /* Placements, set by script from each photo's shape and its neighbours */
+  .hero { grid-column: 2 / span 10; }
+  .hero .frame { width: min(100%, calc((100svh - 190px) * var(--ar, 1.5))); }
+
+  .wide-l { grid-column: 2 / span 9; }
+  .wide-r { grid-column: 5 / span 9; }
+  .wide-r .frame { margin-left: auto; }
+  .wide-l .frame, .wide-r .frame, .mid .frame { width: min(100%, calc(88svh * var(--ar, 1.5))); }
+
+  .bleed { grid-column: full; }
+  .bleed img { max-height: 94svh; object-fit: cover; }
+  .bleed .cap { padding: 0 var(--margin); }
+
+  .mid { grid-column: 6 / span 4; }
+  .mid .frame { margin: 0 auto; }
+
+  .tall-r { grid-column: 9 / span 4; }
+  .tall-l { grid-column: 3 / span 4; }
+  .tall-r .frame, .tall-l .frame { width: min(100%, calc(86svh * var(--ar, .7))); }
+  .tall-r .frame { margin-left: auto; }
+
+  .pair { grid-column: main; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  .pair .plate:first-child { grid-column: 2 / span 5; }
+  .pair .plate:last-child { grid-column: 8 / span 4; margin-top: clamp(80px, 22vh, 260px); }
+  .pair.flip .plate:first-child { grid-column: 2 / span 4; margin-top: clamp(80px, 22vh, 260px); }
+  .pair.flip .plate:last-child { grid-column: 7 / span 5; margin-top: 0; }
+  .pair .frame { width: min(100%, calc(86svh * var(--ar, .7))); }
 
   footer {
-    margin-top: clamp(40px, 6vw, 72px);
-    padding: 28px 0 40px;
-    border-top: 1px solid var(--line);
+    padding: 0 var(--margin) clamp(28px, 4vw, 48px);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px 24px;
     color: var(--muted);
     font-size: 13px;
   }
 
-  /* Lightbox */
-  .lb {
+  @media (max-width: 760px) {
+    .top { flex-direction: column; gap: 4px; }
+    .span { text-align: left; }
+    .sequence { row-gap: clamp(56px, 11vh, 96px); }
+    .hero, .wide-l, .wide-r, .mid, .tall-r, .tall-l, .pair { grid-column: main; }
+    .pair { display: flex; flex-direction: column; gap: clamp(56px, 11vh, 96px); }
+    .pair .plate:first-child, .pair .plate:last-child,
+    .pair.flip .plate:first-child, .pair.flip .plate:last-child { margin-top: 0; }
+    .hero .frame, .wide-l .frame, .wide-r .frame, .mid .frame,
+    .tall-r .frame, .tall-l .frame, .pair .frame { width: 100%; margin: 0; }
+    .mid .frame, .tall-l .frame, .tall-r .frame, .pair .frame { width: 86%; }
+    .tall-r .frame, .pair .plate:last-child .frame { margin-left: auto; }
+    .bleed img { max-height: none; }
+  }
+
+  /* Viewer */
+  .viewer {
     position: fixed; inset: 0;
-    background: rgba(12, 12, 12, .96);
-    display: none;
-    align-items: center; justify-content: center;
     z-index: 10;
-    touch-action: pan-y;
+    display: none;
+    grid-template-rows: auto 1fr auto;
+    background: var(--dim, #0f1013);
+    color: var(--ink);
   }
-  .lb.open { display: flex; }
-  .lb figure { margin: 0; display: flex; flex-direction: column; align-items: center; }
-  .lb img {
-    max-width: calc(100vw - 140px);
-    max-height: calc(100vh - 120px);
-    max-height: calc(100dvh - 120px);
-    object-fit: contain;
-    display: block;
-    user-select: none;
-    -webkit-user-drag: none;
+  .viewer.open { display: grid; }
+  .viewer .bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px var(--margin);
+    font-size: 13px; color: var(--muted);
   }
-  .lb figcaption {
-    margin-top: 16px;
-    color: #cfcac2;
-    font-size: 13px;
-    letter-spacing: 0.04em;
-    min-height: 1.5em;
-    text-align: center;
+  .viewer .stage { position: relative; display: flex; align-items: center; justify-content: center; min-height: 0; padding: 0 var(--margin); }
+  .viewer .stage img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; user-select: none; -webkit-user-drag: none; }
+  .viewer .vcap { display: flex; justify-content: space-between; gap: 16px; padding: 14px var(--margin) 20px; font-size: 13px; color: var(--muted); }
+  .viewer .vcap .place { color: var(--ink); }
+  .viewer button {
+    background: none; border: 0; color: var(--ink); font: inherit; font-size: 13px;
+    cursor: pointer; padding: 8px 0;
   }
-  .lb button {
-    position: absolute;
-    background: none; border: 0;
-    color: #e9e5de;
-    cursor: pointer;
-    padding: 14px;
-    opacity: .7;
-    transition: opacity .2s;
-  }
-  .lb button:hover, .lb button:focus-visible { opacity: 1; outline: none; }
-  .lb svg { width: 26px; height: 26px; display: block; }
-  .lb .close { top: 10px; right: 12px; }
-  .lb .prev { left: 10px; top: 50%; transform: translateY(-50%); }
-  .lb .next { right: 10px; top: 50%; transform: translateY(-50%); }
-  .lb .count {
-    position: absolute; top: 22px; left: 24px;
-    color: #8f8a82; font-size: 12px; letter-spacing: 0.12em;
-  }
-  @media (max-width: 700px) {
-    .grid { columns: 2; --gap: 8px; column-gap: 8px; }
-    .tile { margin-bottom: 8px; }
-    .lb img { max-width: 100vw; max-height: calc(100dvh - 140px); }
-    .lb .prev, .lb .next { top: auto; bottom: 14px; transform: none; }
-  }
+  .viewer button:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .viewer button:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+  .viewer .nav { display: flex; gap: 22px; }
+  .viewer .hit { position: absolute; top: 0; bottom: 0; width: 30%; cursor: pointer; }
+  .viewer .hit.prev { left: 0; cursor: w-resize; }
+  .viewer .hit.next { right: 0; cursor: e-resize; }
+
   @media (prefers-reduced-motion: reduce) {
-    .tile img { transition: none; }
-    .tile:hover img.loaded { transform: none; }
+    :root { transition: --bg .3s linear, --ink .3s linear, --muted .3s linear; }
+    .js .plate.placed { transition: none; }
   }
 </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <h1>Flavio Di Pilla</h1>
-      <p class="sub">Photography</p>
-    </header>
+  <header class="top">
+    <h1 class="name">Flavio Di Pilla</h1>
+    <p class="span" id="span">Photographs</p>
+  </header>
 
-    <main>
-      <div class="grid" id="grid"></div>
-      <p class="empty" id="empty" hidden>Photos coming soon.</p>
-    </main>
+  <main class="sequence" id="sequence">
+{%- for f in photo_files -%}
+  {%- assign ext = f.extname | downcase -%}
+  {%- if ext == ".jpg" or ext == ".jpeg" or ext == ".png" or ext == ".webp" or ext == ".avif" %}
+    <button class="plate" type="button" data-file="{{ f.name | escape }}"><div class="frame"><img src="{{ f.path | uri_escape }}" alt="Photograph by Flavio Di Pilla" decoding="async"><p class="cap"></p></div></button>
+  {%- endif -%}
+{%- endfor %}
+  </main>
 
-    <footer>&copy; <span id="year">2026</span> Flavio Di Pilla</footer>
+  <footer>
+    <span id="kit"></span>
+    <span>&copy; <span id="year">2026</span> Flavio Di Pilla</span>
+  </footer>
+
+  <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <div class="bar">
+      <span id="vCount"></span>
+      <div class="nav">
+        <button type="button" id="vPrev">Previous</button>
+        <button type="button" id="vNext">Next</button>
+        <button type="button" id="vClose">Close</button>
+      </div>
+    </div>
+    <div class="stage" id="vStage">
+      <img id="vImg" alt="">
+      <span class="hit prev" id="vHitPrev" aria-hidden="true"></span>
+      <span class="hit next" id="vHitNext" aria-hidden="true"></span>
+    </div>
+    <p class="vcap" id="vCap"></p>
   </div>
 
-  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
-    <span class="count" id="lbCount"></span>
-    <button class="close" id="lbClose" aria-label="Close">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 5l14 14M19 5L5 19"/></svg>
-    </button>
-    <button class="prev" id="lbPrev" aria-label="Previous photo">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 4l-8 8 8 8"/></svg>
-    </button>
-    <figure>
-      <img id="lbImg" alt="">
-      <figcaption id="lbCap"></figcaption>
-    </figure>
-    <button class="next" id="lbNext" aria-label="Next photo">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 4l8 8-8 8"/></svg>
-    </button>
-  </div>
-
-<script>
-  // Filled in automatically by GitHub Pages from every image in the /photos folder.
-  var RAW_PHOTOS = [
-  {%- for f in photo_files -%}
-    {%- assign ext = f.extname | downcase -%}
-    {%- if ext == ".jpg" or ext == ".jpeg" or ext == ".png" or ext == ".webp" or ext == ".avif" or ext == ".gif" %}
-    {{ f.path | jsonify }},
-    {%- endif -%}
-  {%- endfor %}
-  ];
-</script>
 <script>
 (function () {
-  function fileName(p) {
-    var n = p.split('/').pop();
-    try { n = decodeURIComponent(n); } catch (e) {}
-    return n;
-  }
-  function toUrl(p) {
-    try { p = decodeURI(p); } catch (e) {}
-    return encodeURI(p);
-  }
-  // "03 Lisbon, 2025.jpg" becomes "Lisbon, 2025". Camera names like IMG_1234 get no caption.
-  function captionFor(p) {
-    var n = fileName(p).replace(/\.[^.]+$/, '');
-    if (/^(img|dsc|dscf|dscn|pxl|mvimg|photo|image|_mg|p)[\s_-]*\d/i.test(n)) return '';
-    n = n.replace(/^\d+[\s._-]*/, '').replace(/_+/g, ' ').replace(/\s+-\s+/g, ' · ').replace(/\s+/g, ' ').trim();
-    if (/^\d*$/.test(n)) return '';
-    return n;
-  }
+  // When and with what each photo was taken. Photos added later are read from their own file data.
+  var KNOWN = {
+    "01.jpg": ["2025-03-02T18:57", "Canon EOS 70D"],
+    "02.jpg": ["2022-08-06T20:30", "iPhone 13 Pro"],
+    "03.jpg": ["2025-06-17T11:05", "Canon EOS 70D"],
+    "04.jpg": ["2025-06-24T10:06", "Canon EOS 70D"],
+    "05.jpg": ["2025-05-11T18:04", "iPhone 13 Pro"],
+    "06.jpg": ["2023-07-25T17:11", "Canon EOS 70D"],
+    "07.jpg": ["2025-04-28T13:12", "Canon EOS 70D"]
+  };
+  var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 
-  var photos = (window.RAW_PHOTOS || RAW_PHOTOS || []).slice().sort(function (a, b) {
-    return fileName(a).localeCompare(fileName(b), undefined, { numeric: true, sensitivity: 'base' });
-  }).map(function (p) {
-    return { src: toUrl(p), cap: captionFor(p) };
-  });
-
+  var seq = document.getElementById('sequence');
+  var plates = Array.prototype.slice.call(seq.querySelectorAll('.plate'));
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  var grid = document.getElementById('grid');
-  if (!photos.length) {
-    document.getElementById('empty').hidden = false;
+  // Natural order by file name, so 2.jpg comes before 10.jpg.
+  function fileOf(p) { var n = p.getAttribute('data-file') || ''; try { n = decodeURIComponent(n); } catch (e) {} return n; }
+  plates.sort(function (a, b) { return fileOf(a).localeCompare(fileOf(b), undefined, { numeric: true, sensitivity: 'base' }); });
+  plates.forEach(function (p) { seq.appendChild(p); });
+
+  // "03 Agua Azul, Mexico.jpg" gives the place "Agua Azul, Mexico". Plain numbers or camera names give none.
+  function placeOf(name) {
+    var n = name.replace(/\.[^.]+$/, '');
+    if (/^(img|dsc|dscf|dscn|pxl|mvimg|photo|image|_mg)[\s_-]*\d/i.test(n)) return '';
+    n = n.replace(/^\d+[\s._-]*/, '').replace(/_+/g, ' ').replace(/\s+/g, ' ').trim();
+    return /^[\d\s-]*$/.test(n) ? '' : n;
   }
 
-  photos.forEach(function (ph, i) {
-    var b = document.createElement('button');
-    b.className = 'tile';
-    b.type = 'button';
-    b.setAttribute('aria-label', ph.cap ? 'Open photo: ' + ph.cap : 'Open photo ' + (i + 1));
-    var img = document.createElement('img');
-    img.loading = i < 6 ? 'eager' : 'lazy';
-    img.decoding = 'async';
-    img.alt = ph.cap || 'Photograph by Flavio Di Pilla';
-    img.onload = function () { img.classList.add('loaded'); };
-    img.src = ph.src;
-    if (img.complete) img.classList.add('loaded');
-    b.appendChild(img);
-    b.addEventListener('click', function () { open(i); });
-    grid.appendChild(b);
-  });
+  // Minimal EXIF reader: date taken, camera model, orientation.
+  function readExif(buf) {
+    var v = new DataView(buf), out = {};
+    if (v.byteLength < 4 || v.getUint16(0) !== 0xFFD8) return out;
+    var off = 2;
+    while (off + 4 < v.byteLength) {
+      var marker = v.getUint16(off), len = v.getUint16(off + 2);
+      if (marker === 0xFFE1 && v.getUint32(off + 4) === 0x45786966) {
+        var t = off + 10, le = v.getUint16(t) === 0x4949;
+        var u16 = function (o) { return v.getUint16(t + o, le); };
+        var u32 = function (o) { return v.getUint32(t + o, le); };
+        var str = function (o, n) { var s = ''; for (var i = 0; i < n; i++) { var c = v.getUint8(t + o + i); if (!c) break; s += String.fromCharCode(c); } return s; };
+        var ifd = function (o, cb) { var n = u16(o); for (var i = 0; i < n; i++) { var e = o + 2 + i * 12; cb(u16(e), u16(e + 2), u32(e + 4), e + 8); } };
+        var exifPtr = 0;
+        try {
+          ifd(u32(4), function (tag, type, count, valOff) {
+            if (tag === 0x0110) out.model = str(count > 4 ? u32(valOff) : valOff, count).trim();
+            if (tag === 0x0132) out.date = out.date || str(u32(valOff), 19);
+            if (tag === 0x0112) out.orient = u16(valOff);
+            if (tag === 0x8769) exifPtr = u32(valOff);
+          });
+          if (exifPtr) ifd(exifPtr, function (tag, type, count, valOff) {
+            if (tag === 0x9003) out.date = str(u32(valOff), 19);
+          });
+        } catch (e) {}
+        return out;
+      }
+      if ((marker & 0xFF00) !== 0xFF00) break;
+      off += 2 + len;
+    }
+    return out;
+  }
+  function toIso(exifDate) {
+    var m = /^(\d{4}):(\d{2}):(\d{2}) (\d{2}):(\d{2})/.exec(exifDate || '');
+    return m ? m[1] + '-' + m[2] + '-' + m[3] + 'T' + m[4] + ':' + m[5] : '';
+  }
 
-  var lb = document.getElementById('lb');
-  var lbImg = document.getElementById('lbImg');
-  var lbCap = document.getElementById('lbCap');
-  var lbCount = document.getElementById('lbCount');
-  var current = 0;
-  var lastFocus = null;
+  function metaFor(plate, img) {
+    var file = fileOf(plate);
+    if (KNOWN[file]) return Promise.resolve({ when: KNOWN[file][0], model: KNOWN[file][1] });
+    return fetch(img.currentSrc || img.src).then(function (r) { return r.arrayBuffer(); }).then(function (b) {
+      var x = readExif(b);
+      return { when: toIso(x.date), model: x.model || '' };
+    }).catch(function () { return { when: '', model: '' }; });
+  }
 
-  function show(i) {
-    current = (i + photos.length) % photos.length;
-    var ph = photos[current];
-    lbImg.src = ph.src;
-    lbImg.alt = ph.cap || 'Photograph by Flavio Di Pilla';
-    lbCap.textContent = ph.cap;
-    lbCount.textContent = (current + 1) + ' / ' + photos.length;
-    [current + 1, current - 1].forEach(function (j) {
-      var pre = new Image();
-      pre.src = photos[(j + photos.length) % photos.length].src;
+  function sized(img) {
+    return new Promise(function (res) {
+      if (img.naturalWidth) return res();
+      var done = function () { clearInterval(iv); res(); };
+      var iv = setInterval(function () { if (img.naturalWidth) done(); }, 40);
+      img.addEventListener('load', done, { once: true });
+      img.addEventListener('error', done, { once: true });
     });
   }
-  function open(i) {
+
+  // The page takes on the light of the photo in view: its average colour, darkened.
+  var canvas = document.createElement('canvas'); canvas.width = canvas.height = 24;
+  var ctx = canvas.getContext('2d', { willReadFrequently: true });
+  function lin(c) { c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+  function oklab(r, g, b) {
+    r = lin(r); g = lin(g); b = lin(b);
+    var l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+    var m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+    var s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    return [0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
+            1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
+            0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s];
+  }
+  function toneOf(img) {
+    try {
+      ctx.drawImage(img, 0, 0, 24, 24);
+      var d = ctx.getImageData(0, 0, 24, 24).data, L = 0, A = 0, B = 0, W = 0, n = 0;
+      for (var i = 0; i < d.length; i += 4) {
+        var lab = oklab(d[i], d[i + 1], d[i + 2]);
+        var w = Math.sqrt(lab[1] * lab[1] + lab[2] * lab[2]) + 0.02;
+        L += lab[0]; n++;
+        A += lab[1] * w; B += lab[2] * w; W += w;
+      }
+      L /= n; A /= W; B /= W;
+      var h = (Math.atan2(B, A) * 180 / Math.PI + 360) % 360;
+      var c = Math.max(0.018, Math.min(Math.sqrt(A * A + B * B) * 1.1, 0.08));
+      var f = function (x) { return x.toFixed(3); };
+      var col = function (l, ch) { return 'oklch(' + f(l) + ' ' + f(ch) + ' ' + h.toFixed(1) + ')'; };
+      return {
+        bg: col(0.19 + L * 0.13, c),
+        dim: col(0.13, c * 0.7),
+        ink: col(0.94, Math.min(c * 0.4, 0.02)),
+        muted: col(0.75, Math.min(c * 0.5, 0.03))
+      };
+    } catch (e) { return null; }
+  }
+  var root = document.documentElement, themeMeta = document.querySelector('meta[name="theme-color"]');
+  var activeTone = null;
+  function applyTone(t) {
+    if (!t || t === activeTone) return;
+    activeTone = t;
+    root.style.setProperty('--bg', t.bg);
+    root.style.setProperty('--ink', t.ink);
+    root.style.setProperty('--muted', t.muted);
+    root.style.setProperty('--dim', t.dim);
+    if (themeMeta) themeMeta.setAttribute('content', t.bg);
+  }
+
+  function formatWhen(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(iso || '');
+    if (!m) return { date: '', time: '' };
+    return { date: (+m[3]) + ' ' + MONTHS[+m[2] - 1] + ' ' + m[1], time: m[4] + ':' + m[5] };
+  }
+  function captionHtml(item) {
+    var w = formatWhen(item.when), esc = function (s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    if (item.place) return '<span class="place">' + esc(item.place) + '</span><span>' + esc([w.date, w.time].filter(Boolean).join(', ')) + '</span>';
+    return '<span>' + esc(w.date) + '</span><span>' + esc(w.time) + '</span>';
+  }
+
+  var items = plates.map(function (plate, i) {
+    var img = plate.querySelector('img');
+    var file = fileOf(plate);
+    var item = { plate: plate, img: img, file: file, place: placeOf(file), index: i };
+    item.ready = Promise.all([sized(img), metaFor(plate, img)]).then(function (r) {
+      var meta = r[1];
+      item.when = meta.when; item.model = meta.model;
+      var w = img.naturalWidth || 3, h = img.naturalHeight || 2;
+      item.ar = w / h;
+      item.shape = item.ar > 1.15 ? 'L' : item.ar < 0.87 ? 'P' : 'S';
+      plate.style.setProperty('--ar', item.ar.toFixed(4));
+      plate.querySelector('.cap').innerHTML = captionHtml(item);
+      if (item.place) img.alt = item.place;
+      return item;
+    });
+    plate.addEventListener('click', function () { openViewer(i); });
+    return item;
+  });
+
+  // Lay the photos out like a printed sequence: a large opener, pairs of upright photos,
+  // one photo running edge to edge, and wide photos that move from side to side.
+  var wideCycle = ['bleed', 'wide-r', 'wide-l'], tallCycle = ['mid', 'tall-r', 'tall-l'];
+  function place(list) {
+    var wi = 0, ti = 0, pairs = 0, i = 0;
+    while (i < list.length) {
+      var a = list[i], b = list[i + 1];
+      if (i === 0) {
+        a.plate.classList.add(a.shape === 'L' ? 'hero' : 'mid');
+        i += 1;
+      } else if (a.shape === 'P' && b && b.shape === 'P') {
+        var wrap = document.createElement('div');
+        wrap.className = 'pair' + (pairs++ % 2 ? ' flip' : '');
+        seq.insertBefore(wrap, a.plate);
+        wrap.appendChild(a.plate); wrap.appendChild(b.plate);
+        i += 2;
+      } else if (a.shape === 'L') {
+        a.plate.classList.add(wideCycle[wi++ % wideCycle.length]);
+        i += 1;
+      } else {
+        a.plate.classList.add(tallCycle[ti++ % tallCycle.length]);
+        i += 1;
+      }
+    }
+    list.forEach(function (it) { it.plate.classList.add('placed'); });
+  }
+
+  Promise.all(items.map(function (it) { return it.ready; })).then(function (list) {
+    place(list);
+    list.forEach(function (it) {
+      var done = function () { it.tone = toneOf(it.img); update(); };
+      if (it.img.complete && it.img.naturalWidth) done(); else it.img.addEventListener('load', done, { once: true });
+    });
+
+    var years = list.map(function (it) { return (it.when || '').slice(0, 4); }).filter(Boolean).sort();
+    if (years.length) {
+      var a = years[0], z = years[years.length - 1];
+      document.getElementById('span').textContent = a === z ? 'Photographs from ' + a : 'Photographs from ' + a + ' to ' + z;
+    }
+    var kit = [];
+    list.forEach(function (it) { if (it.model && kit.indexOf(it.model) < 0) kit.push(it.model); });
+    var withArticle = kit.map(function (m) { return (/^[aeiou]/i.test(m) ? 'an ' : 'a ') + m; });
+    if (withArticle.length) {
+      var last = withArticle.pop();
+      document.getElementById('kit').textContent = 'Taken with ' + (withArticle.length ? withArticle.join(', ') + ' and ' + last : last) + '.';
+    }
+
+    // The photo nearest the middle of the screen sets the light.
+    var ticking = false;
+    function update() {
+      ticking = false;
+      if (viewer.classList.contains('open')) return;
+      var mid = window.innerHeight / 2, best = null, bestD = Infinity;
+      list.forEach(function (it) {
+        var r = it.img.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight) return;
+        var d = Math.abs((r.top + r.bottom) / 2 - mid);
+        if (d < bestD) { bestD = d; best = it; }
+      });
+      if (best) applyTone(best.tone);
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+
+  // Viewer
+  var viewer = document.getElementById('viewer'), vImg = document.getElementById('vImg');
+  var vCap = document.getElementById('vCap'), vCount = document.getElementById('vCount');
+  var current = 0, lastFocus = null, toneBefore = null;
+  function show(i) {
+    current = (i + items.length) % items.length;
+    var it = items[current];
+    vImg.src = it.img.currentSrc || it.img.src;
+    vImg.alt = it.img.alt;
+    vCap.innerHTML = captionHtml(it);
+    vCount.textContent = (current + 1) + ' of ' + items.length;
+    if (it.tone) applyTone(it.tone);
+  }
+  function openViewer(i) {
     lastFocus = document.activeElement;
+    toneBefore = activeTone;
     show(i);
-    lb.classList.add('open');
+    viewer.classList.add('open');
     document.body.style.overflow = 'hidden';
-    document.getElementById('lbClose').focus();
+    document.getElementById('vClose').focus();
   }
-  function close() {
-    lb.classList.remove('open');
+  function closeViewer() {
+    viewer.classList.remove('open');
     document.body.style.overflow = '';
-    lbImg.removeAttribute('src');
-    if (lastFocus) lastFocus.focus();
+    if (lastFocus) { lastFocus.focus({ preventScroll: true }); }
+    window.dispatchEvent(new Event('scroll'));
   }
-
-  document.getElementById('lbClose').addEventListener('click', close);
-  document.getElementById('lbPrev').addEventListener('click', function (e) { e.stopPropagation(); show(current - 1); });
-  document.getElementById('lbNext').addEventListener('click', function (e) { e.stopPropagation(); show(current + 1); });
-  lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
-
+  document.getElementById('vClose').addEventListener('click', closeViewer);
+  document.getElementById('vPrev').addEventListener('click', function () { show(current - 1); });
+  document.getElementById('vNext').addEventListener('click', function () { show(current + 1); });
+  document.getElementById('vHitPrev').addEventListener('click', function () { show(current - 1); });
+  document.getElementById('vHitNext').addEventListener('click', function () { show(current + 1); });
   document.addEventListener('keydown', function (e) {
-    if (!lb.classList.contains('open')) return;
-    if (e.key === 'Escape') close();
+    if (!viewer.classList.contains('open')) return;
+    if (e.key === 'Escape') closeViewer();
     else if (e.key === 'ArrowRight') show(current + 1);
     else if (e.key === 'ArrowLeft') show(current - 1);
   });
-
   var startX = null;
-  lb.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
-  lb.addEventListener('touchend', function (e) {
+  viewer.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+  viewer.addEventListener('touchend', function (e) {
     if (startX === null) return;
     var dx = e.changedTouches[0].clientX - startX;
     if (Math.abs(dx) > 45) show(current + (dx < 0 ? 1 : -1));
