@@ -218,7 +218,6 @@
   </main>
 
   <footer>
-    <span id="kit"></span>
     <span>&copy; <span id="year">2026</span> Flavio Di Pilla</span>
   </footer>
 
@@ -442,13 +441,6 @@
     if (years.length) {
       var a = years[0], z = years[years.length - 1];
       document.getElementById('span').textContent = a === z ? 'Photographs from ' + a : 'Photographs from ' + a + ' to ' + z;
-    }
-    var kit = [];
-    list.forEach(function (it) { if (it.model && kit.indexOf(it.model) < 0) kit.push(it.model); });
-    var withArticle = kit.map(function (m) { return (/^[aeiou]/i.test(m) ? 'an ' : 'a ') + m; });
-    if (withArticle.length) {
-      var last = withArticle.pop();
-      document.getElementById('kit').textContent = 'Taken with ' + (withArticle.length ? withArticle.join(', ') + ' and ' + last : last) + '.';
     }
 
     // The photo nearest the middle of the screen sets the light.
